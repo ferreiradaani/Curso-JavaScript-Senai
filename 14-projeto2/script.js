@@ -1,17 +1,17 @@
-// array dos produtos
 
+// Array dos produtos
 const produtos = [
     {
         id: 1,
-        nome: "Hamburguer",
+        nome: 'Hamburguer',
         preco: 25.00,
         imagem: "🍔"
     },
     {
         id: 2,
-        nome: "pizza",
+        nome: 'Pizza',
         preco: 40.00,
-        imagem: "🍕"
+        imagem: '🍕'
     },
     {
         id: 3,
@@ -23,75 +23,133 @@ const produtos = [
         id: 4,
         nome: "Refrigerante",
         preco: 8.00,
-        imagem: "🥤"
+        imagem: '🥤'
     }
-]
+];
 
-// criando o array de carrinho
-let carrinho = []
+// Criando o array do carrinho
+let carrinho = [];
 
-// criando função 
-
+// Mostrar produtos
 function mostrarProdutos() {
-    // selecionando a lista do HTML 
-    let lista = document.querySelector("#lista-produtos")
 
-    // percorrer o array, vamos utilizar o for
+    // Selecionando a lista do HTML
+    let lista = document.querySelector('#lista-produtos');
+
+    lista.innerHTML = '';
 
     for(let i = 0; i < produtos.length; i++) {
+
         lista.innerHTML += `
-            <div class='produto'>
+            <div class="produto">
                 <div class="imagem">${produtos[i].imagem}</div>
-                <h3>${produtos[i].nome}<//h3>
-                <p>R$ ${produtos[i].preco.toFixed(2).replace('.',',')}</p> 
+
+                <h3>${produtos[i].nome}</h3>
+
+                <p>R$ ${produtos[i].preco.toFixed(2).replace('.', ',')}</p>
+
                 <button id="${produtos[i].id}">
-                    Adicionar ao carinho
+                    Adicionar ao carrinho
                 </button>
             </div>
-        `
+        `;
     }
 
-    // adicionar evento de clique nos botões
+    // Adicionar evento de clique nos botões
     for(let i = 0; i < produtos.length; i++) {
-        let botao = document.getElementById(produtos[i].id)
-        botao.addEventListener('click', function(){
-            // adicionando todo objeto (produto)
-            adicionarCarrinho(produtos[i])
-        })
 
+        let botao = document.getElementById(produtos[i].id);
+
+        botao.addEventListener('click', function() {
+
+            // Adicionando o produto ao carrinho
+            adicionarCarrinho(produtos[i].id);
+
+        });
     }
-
 }
 
+// Adicionar produto ao carrinho
 function adicionarCarrinho(id) {
-    for(let i = 0; i < produtos.length; i++){
-        // condição
+
+    for(let i = 0; i < produtos.length; i++) {
+
         if(produtos[i].id === id) {
-            carrinho.push(produtos[i])
+
+            carrinho.push(produtos[i]);
+
         }
     }
-    mostrarCarrinho()
+
+    mostrarCarrinho();
 }
 
-// função para mostrar no carrinho
+// Mostrar produtos no carrinho
 function mostrarCarrinho() {
-    const lista = document.querySelector('#lista-carrinho')
-    let somaTotalCarinho = 0
 
-    for(let i = 0; i < carrinho.length; i++){
-        lista.innerHTML += `
-            <div class='item-carrinho'>
-                <p>${carrinho[i].imagem} ${carrinho[i].nome}</p>
-                <strong>
-                    R$ ${carrinho += carrinho[i].preco.toFixed(2).replace(".",",")}
-            </div> 
-        `
-        somaTotalCarinho += carrinho[i].preco
+    const lista = document.querySelector('#lista-carrinho');
+
+    let somaTotalCarrinho = 0;
+
+
+    // Limpar a lista antes de mostrar novamente
+    lista.innerHTML = '';
+
+    // Verificar se o carrinho está vazio
+    if(carrinho.length === 0) {
+
+        lista.innerHTML = '<p class="vazio">Seu carrinho está vazio!</p>';
+
     }
 
+    // Percorrer os produtos do carrinho
+    for(let i = 0; i < carrinho.length; i++) {
+
+        lista.innerHTML += `
+            <div class="item-carrinho">
+
+                <p>${carrinho[i].imagem} ${carrinho[i].nome}</p>
+
+                <strong>
+                    R$ ${carrinho[i].preco.toFixed(2).replace(".", ",")}
+                </strong>
+
+            </div>
+        `;
+
+        somaTotalCarrinho += carrinho[i].preco;
+    }
+
+    // verificar se tem algo no carrinho
+    if(carrinho.length === 0){
+        lista.innerHTML = "<p class='vazio'>Seu carrinho esta vazio</p"
+    }
+
+    let quantidade = document
+
+    // Atualizar quantidade
+    document.querySelector('#quantidade').innerHTML = carrinho.length;
+
+    // Atualizar valor total
+    document.querySelector('#total').innerHTML =
+        'R$ ' + somaTotalCarrinho.toFixed(2).replace(".", ",");
 }
 
-// chamar a função para mostrar os produtos
-mostrarProdutos()
-mostrarCarrinho()
+// Finalizar pedido
+const botaoFinalizarPedido = document.querySelector("#finalizar")
 
+botaoFinalizarPedido.addEventListener("click", function(){
+    //verificacao
+    if(carrinho.length === 0) {
+        alert("Adicione algum produto ao carrinho")
+    }else{
+        alert("Pedido realizado com sucesso!")
+        carrinho = []
+        mostrarCarrinho()
+    }
+    
+})
+
+// Chamar as funções
+mostrarProdutos();
+mostrarCarrinho();
